@@ -30,3 +30,19 @@ wife(diana, charles).
 wife(camilla, charles).
 wife(elizabeth, philip).
 wife(sophie, edward).
+
+husband(Man, Woman) :-
+    wife(Woman, Man).
+
+person(P) :-
+    male(P).
+person(P) :-
+    female(P).
+
+mother(Mother, Child) :-
+    parent(Mother, Child),
+    female(Mother).
+
+father(Father, Child) :-
+    parent(Father, Child),
+    male(Father).
