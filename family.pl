@@ -6,11 +6,15 @@ male(james).
 male(philip).
 male(william).
 
+male(x_22104531).
+
 female(camilla).
 female(diana).
 female(elizabeth).
 female(louise).
 female(sophie).
+
+female(y_22104531).
 
 parent(george, elizabeth).
 parent(elizabeth, charles).
@@ -25,6 +29,11 @@ parent(edward, louise).
 parent(sophie, louise).
 parent(edward, james).
 parent(sophie, james).
+
+parent(edward, x_22104531).
+parent(sophie, x_22104531).
+parent(edward, y_22104531).
+parent(sophie, y_22104531).
 
 wife(diana, charles).
 wife(camilla, charles).
@@ -46,3 +55,18 @@ mother(Mother, Child) :-
 father(Father, Child) :-
     parent(Father, Child),
     male(Father).
+
+sibling(S1, S2, P) :-
+    parent(P, S1),
+    parent(P, S2),
+    S1 \= S2.
+
+brother(B, P) :-
+    male(B),
+    sibling(B, P, _).
+
+ancestor(A, D) :-
+    parent(A, D).
+ancestor(A, D) :-
+    parent(A, X),
+    ancestor(X, D).
